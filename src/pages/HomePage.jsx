@@ -109,7 +109,7 @@ const HomePage = () => {
 
       {/* Mobile only: VisionMax banner between hero and filters */}
       <div className="mobile-only mobile-hero-ad">
-        <PartnerCard ad="visionmax" />
+        <PartnerCard />
       </div>
 
       {/* Category Filter */}
@@ -153,9 +153,9 @@ const HomePage = () => {
               </div>
             )}
 
-            {/* Mobile only: StudioMicho banner between articles and media */}
+            {/* Mobile only: VisionMax banner between articles and media */}
             <div className="mobile-only mobile-mid-ad">
-              <PartnerCard ad="studiomicho" />
+              <PartnerCard />
             </div>
 
             {/* Mobile only: Audio/Video section before magazine */}

@@ -1,79 +1,6 @@
 import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
 
-const partnerCardA = `<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { margin: 0; padding: 0; overflow: hidden; }
-a.wrap { text-decoration: none; display: inline-block; }
-.card-wrap {
-  width: 300px; height: 250px;
-  background: linear-gradient(135deg, #030712 0%, #0a1628 50%, #030712 100%);
-  position: relative; overflow: hidden; cursor: pointer;
-  font-family: 'JetBrains Mono', monospace;
-  display: flex; flex-direction: column;
-  border: 1px solid rgba(74, 144, 226, 0.3);
-}
-.lt { position: absolute; top: 0; left: 0; width: 200%; height: 2px; background: linear-gradient(90deg, transparent, #4A90E2, #9B59B6, #F39C12, transparent); animation: sg 3s linear infinite; }
-.lb { position: absolute; bottom: 0; right: 0; width: 200%; height: 2px; background: linear-gradient(90deg, transparent, #F39C12, #9B59B6, #4A90E2, transparent); animation: sg 3s linear infinite reverse; }
-.sl { position: absolute; top: 0; left: 0; width: 2px; height: 200%; background: linear-gradient(180deg, transparent, #4A90E2, #9B59B6, transparent); animation: sv 4s linear infinite; z-index: 2; }
-.sr { position: absolute; top: 0; right: 0; width: 2px; height: 200%; background: linear-gradient(180deg, transparent, #9B59B6, #4A90E2, transparent); animation: sv 4s linear infinite reverse; z-index: 2; }
-@keyframes sg { 0% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
-@keyframes sv { 0% { transform: translateY(-50%); } 100% { transform: translateY(0%); } }
-.orb { position: absolute; border-radius: 50%; filter: blur(30px); z-index: 0; }
-.o1 { width: 140px; height: 140px; background: #4A90E2; opacity: 0.12; top: -40px; right: -20px; animation: fo 7s ease-in-out infinite; }
-.o2 { width: 100px; height: 100px; background: #9B59B6; opacity: 0.1; bottom: 20px; left: -20px; animation: fo 9s ease-in-out infinite reverse; }
-@keyframes fo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.inner {
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: space-between; height: 100%;
-  padding: 24px 24px 22px; position: relative; z-index: 1;
-  text-align: center;
-}
-.brand { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: 4px; text-transform: uppercase; }
-.divider { width: 60px; height: 2px; background: linear-gradient(90deg, #4A90E2, #9B59B6, #F39C12); }
-.type-wrap { height: 18px; white-space: nowrap; }
-#t2 { font-size: 12px; font-weight: 700; }
-#c2 { display: inline-block; width: 8px; height: 14px; vertical-align: middle; animation: bk 0.7s step-end infinite; }
-@keyframes bk { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-.sub { font-size: 10px; color: rgba(255,255,255,0.5); font-weight: 400; letter-spacing: 0.5px; }
-.action { display: inline-flex; align-items: center; gap: 6px; padding: 10px 24px; background: #4A90E2; color: #030712; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; transition: all 0.3s ease; position: relative; overflow: hidden; }
-.action::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: #9B59B6; transition: left 0.3s ease; z-index: -1; }
-.card-wrap:hover .action::before { left: 0; }
-.card-wrap:hover .action { color: #fff; }
-.arrow { font-size: 13px; transition: transform 0.3s ease; }
-.card-wrap:hover .arrow { transform: translateX(3px); }
-</style>
-</head>
-<body>
-<a class="wrap" href="https://studiomicho.com" target="_blank">
-  <div class="card-wrap">
-    <div class="lt"></div><div class="lb"></div>
-    <div class="sl"></div><div class="sr"></div>
-    <div class="orb o1"></div><div class="orb o2"></div>
-    <div class="inner">
-      <div class="brand">Studio Micho</div>
-      <div class="divider"></div>
-      <div class="type-wrap"><span id="t2"></span><span id="c2"></span></div>
-      <div class="sub">Livraison ultra-rapide</div>
-      <div class="action">Parlons-en <span class="arrow">&#8594;</span></div>
-    </div>
-  </div>
-</a>
-<script>
-var ph=[{t:"Sites & apps a velocite IA",c:"#4A90E2"},{t:"SEO & strategie de contenu",c:"#9B59B6"},{t:"Marketing & transformation",c:"#F39C12"}];
-var el=document.getElementById("t2"),cu=document.getElementById("c2"),pi=0,ci=0,del=false;
-function tk(){var p=ph[pi];el.style.color=p.c;cu.style.background=p.c;if(!del){el.textContent=p.t.substring(0,ci+1);ci++;if(ci>=p.t.length){del=true;setTimeout(tk,1800);return;}setTimeout(tk,60);}else{el.textContent=p.t.substring(0,ci);ci--;if(ci<0){del=false;ci=0;pi=(pi+1)%ph.length;setTimeout(tk,400);return;}setTimeout(tk,30);}}
-tk();
-</script>
-</body>
-</html>`;
-
-const partnerCardB = `<!DOCTYPE html>
+const visionMaxCard = `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -160,17 +87,7 @@ const partnerCardB = `<!DOCTYPE html>
 </body>
 </html>`;
 
-const AdBox = ({ position = "sidebar", ad }) => {
-  const { t } = useTranslation();
-  const html =
-    ad === "visionmax"
-      ? partnerCardB
-      : ad === "studiomicho"
-        ? partnerCardA
-        : position === "sidebar"
-          ? partnerCardA
-          : partnerCardB;
-
+const AdBox = ({ position = "sidebar" }) => {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -180,8 +97,8 @@ const AdBox = ({ position = "sidebar", ad }) => {
       style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
     >
       <iframe
-        srcDoc={html}
-        title={position === "sidebar" ? "Studio Micho" : "Vision Max Services"}
+        srcDoc={visionMaxCard}
+        title="Vision Max Services"
         width="300"
         height="250"
         style={{ border: "none", overflow: "hidden" }}
